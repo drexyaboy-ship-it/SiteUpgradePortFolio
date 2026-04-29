@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>SiteUpgrade Development</title>
+</head>
+<body class="main-page">
+
+<!-- ░░ OWNER TOOLBAR (only visible when logged in as owner) ░░ -->
+<div class="owner-toolbar" id="ownerToolbar">
+    <div class="owner-toolbar-inner">
+        <span class="owner-toolbar-label">
+            <span class="owner-dot pulse"></span>
+            Owner Mode — Click anything highlighted to edit
+        </span>
+        <button class="owner-toolbar-exit" onclick="exitOwner()">Exit Owner Mode</button>
+    </div>
+</div>
+
+<!-- ░░ NAV ░░ -->
+<nav class="navbar" id="mainNav">
+    <div class="nav-logo">SiteUpgrade</div>
+    <ul class="nav-links">
+        <li><a href="#offer">What We Offer</a></li>
+        <li><a href="#work">Our Work</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#shop">Shop</a></li>
+    </ul>
+</nav>
+
+<!-- ░░ HERO ░░ -->
+<section class="hero">
+    <div class="aurora"></div>
+    <h1 class="hero-title">SiteUpgrade <span>Development</span></h1>
+    <p class="hero-sub">We build experiences that convert.</p>
+</section>
+
+<!-- ░░ WHAT WE OFFER ░░ -->
+<section class="section" id="offer">
+    <h2 class="section-title reveal">What We Offer</h2>
+    <div class="cards" id="offerCards">
+        <div class="card reveal editable-card" data-id="0">
+            <div class="card-icon">⚡</div>
+            <h3>Lightning Fast Sites</h3>
+            <p>Optimized builds that load in under a second and keep visitors hooked.</p>
+        </div>
+        <div class="card reveal editable-card" data-id="1">
+            <div class="card-icon">🎨</div>
+            <h3>Custom Design</h3>
+            <p>Every pixel crafted to match your brand — no templates, no compromises.</p>
+        </div>
+        <div class="card reveal editable-card" data-id="2">
+            <div class="card-icon">📱</div>
+            <h3>Mobile First</h3>
+            <p>Flawless on every screen size, from phone to ultrawide monitor.</p>
+        </div>
+        <div class="card reveal editable-card" data-id="3">
+            <div class="card-icon">🔒</div>
+            <h3>Secure & Reliable</h3>
+            <p>SSL, uptime monitoring, and best practices baked in from day one.</p>
+        </div>
+    </div>
+    <button class="owner-add-btn" id="addOfferBtn" onclick="addOffer()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Service Card
+    </button>
+</section>
+
+<!-- ░░ OUR WORK ░░ -->
+<section class="section dark" id="work">
+    <h2 class="section-title reveal">Some of Our Work</h2>
+    <div class="work-grid" id="workGrid">
+        <div class="work-item reveal editable-work" data-id="0">
+            <div class="work-img" style="background:linear-gradient(135deg,#ff0044,#220011)"></div>
+            <div class="work-info">
+                <h3>Nitro Store</h3>
+                <p>E-commerce redesign with animated product cards</p>
+            </div>
+        </div>
+        <div class="work-item reveal editable-work" data-id="1">
+            <div class="work-img" style="background:linear-gradient(135deg,#440022,#ff0044)"></div>
+            <div class="work-info">
+                <h3>RedLine Agency</h3>
+                <p>Full brand identity + landing page</p>
+            </div>
+        </div>
+        <div class="work-item reveal editable-work" data-id="2">
+            <div class="work-img" style="background:linear-gradient(135deg,#220011,#880033)"></div>
+            <div class="work-info">
+                <h3>Apex Dashboard</h3>
+                <p>SaaS dashboard with real-time data visualization</p>
+            </div>
+        </div>
+        <div class="work-item reveal editable-work" data-id="3">
+            <div class="work-img" style="background:linear-gradient(135deg,#660022,#ff0044)"></div>
+            <div class="work-info">
+                <h3>VaultDrop</h3>
+                <p>NFT drop page with countdown and wallet connect</p>
+            </div>
+        </div>
+    </div>
+    <button class="owner-add-btn" id="addWorkBtn" onclick="addWork()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Project
+    </button>
+</section>
+
+<!-- ░░ FAQ ░░ -->
+<section class="section" id="faq">
+    <h2 class="section-title reveal">FAQ</h2>
+    <div class="faq-list" id="faqList">
+        <div class="faq-item reveal editable-faq" data-id="0">
+            <button class="faq-q" onclick="toggleFaq(this)">How long does a project take? <span>+</span></button>
+            <div class="faq-a">Most projects are completed within 1–3 weeks depending on scope. We'll give you a clear timeline before we start.</div>
+        </div>
+        <div class="faq-item reveal editable-faq" data-id="1">
+            <button class="faq-q" onclick="toggleFaq(this)">Do you offer revisions? <span>+</span></button>
+            <div class="faq-a">Yes — every package includes up to 3 rounds of revisions so you get exactly what you envisioned.</div>
+        </div>
+        <div class="faq-item reveal editable-faq" data-id="2">
+            <button class="faq-q" onclick="toggleFaq(this)">What platforms do you build on? <span>+</span></button>
+            <div class="faq-a">We work with pure HTML/CSS/JS, React, Next.js, Webflow, and Shopify depending on your needs.</div>
+        </div>
+        <div class="faq-item reveal editable-faq" data-id="3">
+            <button class="faq-q" onclick="toggleFaq(this)">How do I get started? <span>+</span></button>
+            <div class="faq-a">Just click the button in our shop below or reach out directly. We'll schedule a quick call to discuss your project.</div>
+        </div>
+        <div class="faq-item reveal editable-faq" data-id="4">
+            <button class="faq-q" onclick="toggleFaq(this)">Do you offer ongoing maintenance? <span>+</span></button>
+            <div class="faq-a">Absolutely. We offer monthly retainer plans for updates, hosting management, and new feature additions.</div>
+        </div>
+    </div>
+    <button class="owner-add-btn" id="addFaqBtn" onclick="addFaq()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add FAQ
+    </button>
+</section>
+
+<!-- ░░ SHOP ░░ -->
+<section class="section dark" id="shop">
+    <h2 class="section-title reveal">Shop</h2>
+    <div class="shop-grid" id="shopGrid">
+        <div class="shop-card reveal editable-shop" data-id="0">
+            <div class="shop-badge">Starter</div>
+            <h3>Basic Site</h3>
+            <div class="price">$149</div>
+            <ul class="shop-features">
+                <li>Up to 3 pages</li><li>Mobile responsive</li><li>1 revision round</li><li>Delivered in 5 days</li>
+            </ul>
+            <button class="glow-btn small"><div class="blur-ring"></div><span>Order Now</span></button>
+        </div>
+        <div class="shop-card featured reveal editable-shop" data-id="1">
+            <div class="shop-badge">Most Popular</div>
+            <h3>Pro Site</h3>
+            <div class="price">$349</div>
+            <ul class="shop-features">
+                <li>Up to 8 pages</li><li>Custom animations</li><li>3 revision rounds</li><li>Delivered in 10 days</li>
+            </ul>
+            <button class="glow-btn small"><div class="blur-ring"></div><span>Order Now</span></button>
+        </div>
+        <div class="shop-card reveal editable-shop" data-id="2">
+            <div class="shop-badge">Enterprise</div>
+            <h3>Full Build</h3>
+            <div class="price">$799</div>
+            <ul class="shop-features">
+                <li>Unlimited pages</li><li>Dashboard + Auth</li><li>Unlimited revisions</li><li>Priority delivery</li>
+            </ul>
+            <button class="glow-btn small"><div class="blur-ring"></div><span>Order Now</span></button>
+        </div>
+    </div>
+    <button class="owner-add-btn" id="addShopBtn" onclick="addShopCard()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Package
+    </button>
+</section>
+
+<footer class="footer"><p>© 2026 SiteUpgrade Development. All rights reserved.</p></footer>
+
+<div class="transition-overlay active" id="overlay"></div>
+
+<!-- ░░ EDIT MODAL ░░ -->
+<div class="edit-modal-bg" id="editModal">
+    <div class="edit-modal">
+        <button class="edit-modal-close" onclick="closeModal()">✕</button>
+        <h3 class="edit-modal-title" id="modalTitle">Edit</h3>
+        <div class="edit-modal-body" id="modalBody"></div>
+        <div class="edit-modal-footer">
+            <button class="edit-save-btn" onclick="saveEdit()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16"><polyline points="20 6 9 17 4 12"/></svg>
+                Save Changes
+            </button>
+            <button class="edit-delete-btn" id="modalDeleteBtn" onclick="deleteItem()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                Delete
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ░░ UPLOAD MODAL ░░ -->
+<div class="upload-modal-bg" id="uploadModal">
+    <div class="upload-modal">
+        <button class="edit-modal-close" onclick="closeUpload()">✕</button>
+        <h3 class="edit-modal-title">Upload Image</h3>
+        <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+            <div class="upload-btn-visual">
+                <div class="upload-btn-outer-ring"></div>
+                <div class="upload-btn-outer-ring2"></div>
+                <div class="upload-btn-center">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="32" height="32">
+                        <path d="M12 3v10M8 7l4-4 4 4"/>
+                        <path d="M4 17h16v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2z"/>
+                    </svg>
+                </div>
+            </div>
+            <p class="upload-label">Click to upload image</p>
+            <p class="upload-sub">PNG, JPG, WEBP supported</p>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handleFileUpload(event)" />
+        <div id="uploadPreview" class="upload-preview hidden"></div>
+        <button class="edit-save-btn" onclick="confirmUpload()" style="margin-top:16px;width:100%">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16"><polyline points="20 6 9 17 4 12"/></svg>
+            Use This Image
+        </button>
+    </div>
+</div>
+
+<script>
+const isOwner = localStorage.getItem('isOwner') === 'true';
+let currentEditType = null;
+let currentEditEl = null;
+let uploadedImageData = null;
+let pendingUploadTarget = null;
+
+// Page in
+window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('overlay').classList.remove('active'), 100);
+    if (isOwner) activateOwnerMode();
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+    });
+});
+
+// FAQ toggle
+function toggleFaq(btn) {
+    if (isOwner) return; // owner clicks open edit modal instead
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('open'); i.querySelector('span').textContent = '+'; });
+    if (!isOpen) { item.classList.add('open'); btn.querySelector('span').textContent = '−'; }
+}
+
+// ── OWNER MODE ──
+function activateOwnerMode() {
+    document.getElementById('ownerToolbar').classList.add('active');
+    document.body.classList.add('owner-active');
+
+    // Make offer cards editable
+    document.querySelectorAll('.editable-card').forEach(el => {
+        el.classList.add('owner-editable');
+        el.addEventListener('click', () => openEditCard(el));
+    });
+
+    // Make work items editable
+    document.querySelectorAll('.editable-work').forEach(el => {
+        el.classList.add('owner-editable');
+        el.addEventListener('click', () => openEditWork(el));
+    });
+
+    // Make FAQ editable
+    document.querySelectorAll('.editable-faq').forEach(el => {
+        el.classList.add('owner-editable');
+        el.addEventListener('click', () => openEditFaq(el));
+    });
+
+    // Make shop editable
+    document.querySelectorAll('.editable-shop').forEach(el => {
+        el.classList.add('owner-editable');
+        el.addEventListener('click', () => openEditShop(el));
+    });
+
+    // Show add buttons
+    document.querySelectorAll('.owner-add-btn').forEach(b => b.classList.add('visible'));
+}
+
+function exitOwner() {
+    localStorage.removeItem('isOwner');
+    window.location.href = 'index.html';
+}
+
+// ── MODAL ──
+function openModal(title, bodyHTML, type, el, showDelete = true) {
+    currentEditType = type;
+    currentEditEl = el;
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalBody').innerHTML = bodyHTML;
+    document.getElementById('modalDeleteBtn').style.display = showDelete ? 'flex' : 'none';
+    document.getElementById('editModal').classList.add('open');
+}
+
+function closeModal() {
+    document.getElementById('editModal').classList.remove('open');
+    currentEditEl = null;
+    currentEditType = null;
+}
+
+function saveEdit() {
+    if (currentEditType === 'card') saveCard();
+    else if (currentEditType === 'work') saveWork();
+    else if (currentEditType === 'faq') saveFaqEdit();
+    else if (currentEditType === 'shop') saveShop();
+    closeModal();
+}
+
+function deleteItem() {
+    if (!currentEditEl) return;
+    if (confirm('Delete this item?')) {
+        currentEditEl.remove();
+        closeModal();
+    }
+}
+
+// ── OFFER CARDS ──
+function openEditCard(el) {
+    const icon = el.querySelector('.card-icon').textContent;
+    const title = el.querySelector('h3').textContent;
+    const desc = el.querySelector('p').textContent;
+    openModal('Edit Service Card', `
+        <label>Icon (emoji)</label>
+        <input id="eIcon" value="${icon}" placeholder="⚡" />
+        <label>Title</label>
+        <input id="eTitle" value="${title}" />
+        <label>Description</label>
+        <textarea id="eDesc" rows="3">${desc}</textarea>
+    `, 'card', el);
+}
+
+function saveCard() {
+    currentEditEl.querySelector('.card-icon').textContent = document.getElementById('eIcon').value;
+    currentEditEl.querySelector('h3').textContent = document.getElementById('eTitle').value;
+    currentEditEl.querySelector('p').textContent = document.getElementById('eDesc').value;
+}
+
+function addOffer() {
+    const el = document.createElement('div');
+    el.className = 'card reveal visible editable-card owner-editable';
+    el.innerHTML = `<div class="card-icon">✨</div><h3>New Service</h3><p>Describe your service here.</p>`;
+    document.getElementById('offerCards').appendChild(el);
+    el.addEventListener('click', () => openEditCard(el));
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => openEditCard(el), 300);
+}
+
+// ── OUR WORK ──
+function openEditWork(el) {
+    const title = el.querySelector('h3').textContent;
+    const desc = el.querySelector('p').textContent;
+    const img = el.querySelector('.work-img');
+    const hasImg = img.style.backgroundImage && img.style.backgroundImage !== 'none';
+    openModal('Edit Project', `
+        <label>Project Title</label>
+        <input id="eWorkTitle" value="${title}" />
+        <label>Description</label>
+        <input id="eWorkDesc" value="${desc}" />
+        <label>Gradient (CSS)</label>
+        <input id="eWorkColor" value="${img.style.background || ''}" placeholder="linear-gradient(135deg,#ff0044,#220011)" />
+        <label>Or upload image</label>
+        <button class="upload-trigger-btn" onclick="openUpload('work')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 3v10M8 7l4-4 4 4"/><path d="M4 17h16v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2z"/></svg>
+            Upload Image
+        </button>
+    `, 'work', el);
+}
+
+function saveWork() {
+    currentEditEl.querySelector('h3').textContent = document.getElementById('eWorkTitle').value;
+    currentEditEl.querySelector('p').textContent = document.getElementById('eWorkDesc').value;
+    const img = currentEditEl.querySelector('.work-img');
+    const color = document.getElementById('eWorkColor').value;
+    if (uploadedImageData && pendingUploadTarget === 'work') {
+        img.style.background = '';
+        img.style.backgroundImage = `url(${uploadedImageData})`;
+        img.style.backgroundSize = 'cover';
+        img.style.backgroundPosition = 'center';
+        uploadedImageData = null;
+    } else if (color) {
+        img.style.backgroundImage = '';
+        img.style.background = color;
+    }
+}
+
+function addWork() {
+    const el = document.createElement('div');
+    el.className = 'work-item reveal visible editable-work owner-editable';
+    el.innerHTML = `
+        <div class="work-img" style="background:linear-gradient(135deg,#ff0044,#220011)"></div>
+        <div class="work-info"><h3>New Project</h3><p>Project description here.</p></div>
+    `;
+    document.getElementById('workGrid').appendChild(el);
+    el.addEventListener('click', () => openEditWork(el));
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => openEditWork(el), 300);
+}
+
+// ── FAQ ──
+function openEditFaq(el) {
+    const q = el.querySelector('.faq-q').childNodes[0].textContent.trim();
+    const a = el.querySelector('.faq-a').textContent.trim();
+    openModal('Edit FAQ', `
+        <label>Question</label>
+        <input id="eFaqQ" value="${q}" />
+        <label>Answer</label>
+        <textarea id="eFaqA" rows="4">${a}</textarea>
+    `, 'faq', el);
+}
+
+function saveFaqEdit() {
+    const q = document.getElementById('eFaqQ').value;
+    const a = document.getElementById('eFaqA').value;
+    const btn = currentEditEl.querySelector('.faq-q');
+    btn.childNodes[0].textContent = q + ' ';
+    currentEditEl.querySelector('.faq-a').textContent = a;
+}
+
+function addFaq() {
+    const el = document.createElement('div');
+    el.className = 'faq-item reveal visible editable-faq owner-editable';
+    el.innerHTML = `
+        <button class="faq-q" onclick="toggleFaq(this)">New Question <span>+</span></button>
+        <div class="faq-a">Answer goes here.</div>
+    `;
+    document.getElementById('faqList').appendChild(el);
+    el.addEventListener('click', () => openEditFaq(el));
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => openEditFaq(el), 300);
+}
+
+// ── SHOP ──
+function openEditShop(el) {
+    const badge = el.querySelector('.shop-badge').textContent;
+    const name = el.querySelector('h3').textContent;
+    const price = el.querySelector('.price').textContent.replace('$', '');
+    const features = Array.from(el.querySelectorAll('.shop-features li')).map(li => li.textContent).join('\n');
+    openModal('Edit Package', `
+        <label>Badge Label</label>
+        <input id="eShopBadge" value="${badge}" />
+        <label>Package Name</label>
+        <input id="eShopName" value="${name}" />
+        <label>Price ($)</label>
+        <input id="eShopPrice" type="number" value="${price}" />
+        <label>Features (one per line)</label>
+        <textarea id="eShopFeatures" rows="5">${features}</textarea>
+    `, 'shop', el);
+}
+
+function saveShop() {
+    currentEditEl.querySelector('.shop-badge').textContent = document.getElementById('eShopBadge').value;
+    currentEditEl.querySelector('h3').textContent = document.getElementById('eShopName').value;
+    currentEditEl.querySelector('.price').textContent = '$' + document.getElementById('eShopPrice').value;
+    const features = document.getElementById('eShopFeatures').value.split('\n').filter(f => f.trim());
+    const ul = currentEditEl.querySelector('.shop-features');
+    ul.innerHTML = features.map(f => `<li>${f.trim()}</li>`).join('');
+}
+
+function addShopCard() {
+    const el = document.createElement('div');
+    el.className = 'shop-card reveal visible editable-shop owner-editable';
+    el.innerHTML = `
+        <div class="shop-badge">New</div>
+        <h3>New Package</h3>
+        <div class="price">$0</div>
+        <ul class="shop-features"><li>Feature one</li><li>Feature two</li></ul>
+        <button class="glow-btn small"><div class="blur-ring"></div><span>Order Now</span></button>
+    `;
+    document.getElementById('shopGrid').appendChild(el);
+    el.addEventListener('click', () => openEditShop(el));
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => openEditShop(el), 300);
+}
+
+// ── UPLOAD ──
+function openUpload(target) {
+    pendingUploadTarget = target;
+    uploadedImageData = null;
+    document.getElementById('uploadPreview').classList.add('hidden');
+    document.getElementById('uploadPreview').innerHTML = '';
+    document.getElementById('uploadModal').classList.add('open');
+}
+
+function closeUpload() {
+    document.getElementById('uploadModal').classList.remove('open');
+}
+
+function handleFileUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+        uploadedImageData = ev.target.result;
+        const preview = document.getElementById('uploadPreview');
+        preview.innerHTML = `<img src="${uploadedImageData}" style="width:100%;border-radius:8px;max-height:200px;object-fit:cover;" />`;
+        preview.classList.remove('hidden');
+    };
+    reader.readAsDataURL(file);
+}
+
+function confirmUpload() {
+    closeUpload();
+}
+
+document.getElementById('editModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+});
+document.getElementById('uploadModal').addEventListener('click', function(e) {
+    if (e.target === this) closeUpload();
+});
+</script>
+</body>
+</html>
